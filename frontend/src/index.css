@@ -1,0 +1,53 @@
+:root {
+  /* Color tokens — "editor's desk" theme: paper, ink, red-pen correction, margin-note green */
+  --paper: #f7f3ea;
+  --paper-line: #e4dcc8;
+  --ink: #1f2421;
+  --ink-soft: #4a504a;
+  --redpen: #b5402c;
+  --redpen-soft: #e8d6cf;
+  --margin-green: #3f6b4f;
+  --margin-green-soft: #dde8de;
+  --gold: #b8893f;
+  --card: #fffdf8;
+  --shadow: 0 1px 0 rgba(31,36,33,0.06), 0 8px 24px rgba(31,36,33,0.06);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 32px;
+  background-attachment: local;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--redpen-soft);
+}
+
+a { color: inherit; }
+
+button {
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

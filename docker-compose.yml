@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: resume-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    # After first start, pull a model with:
+    #   docker exec -it resume-ollama ollama pull llama3.1:8b
+
+  backend:
+    build: ./backend
+    container_name: resume-backend
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=llama3.1:8b
+    depends_on:
+      - ollama
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: resume-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  ollama-data:
